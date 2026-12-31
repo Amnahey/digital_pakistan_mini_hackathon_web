@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/deploy-quaid-ki-umeed.yml'
-      - 'submissions/Arban-Tarban-Quaid-Ki-Umeed/app/**'
+      - 'digital_pakistan_mini_hackathon_web-main/submissions/Arban-Tarban-Quaid-Ki-Umeed/app/**'
   workflow_dispatch:
 
 permissions:
@@ -29,20 +29,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: submissions/Arban-Tarban-Quaid-Ki-Umeed/app/package-lock.json
+          cache-dependency-path: digital_pakistan_mini_hackathon_web-main/submissions/Arban-Tarban-Quaid-Ki-Umeed/app/package-lock.json
 
       - name: Install dependencies
-        working-directory: submissions/Arban-Tarban-Quaid-Ki-Umeed/app
+        working-directory: digital_pakistan_mini_hackathon_web-main/submissions/Arban-Tarban-Quaid-Ki-Umeed/app
         run: npm ci
 
       - name: Build
-        working-directory: submissions/Arban-Tarban-Quaid-Ki-Umeed/app
+        working-directory: digital_pakistan_mini_hackathon_web-main/submissions/Arban-Tarban-Quaid-Ki-Umeed/app
         run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: submissions/Arban-Tarban-Quaid-Ki-Umeed/app/dist
+          path: digital_pakistan_mini_hackathon_web-main/submissions/Arban-Tarban-Quaid-Ki-Umeed/app/dist
 
   deploy:
     environment:
